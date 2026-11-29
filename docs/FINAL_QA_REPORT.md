@@ -1,6 +1,6 @@
 # Final Testing and Quality Assurance Report
 
-**System:** AcuVista Eye Care Services, Booking & Management System
+**System:** Insight Eye Services, Booking & Management System
 **Date:** 28 Nov 2026
 **For:** the owner, as part of the handover package ([HANDOVER.md](HANDOVER.md))
 

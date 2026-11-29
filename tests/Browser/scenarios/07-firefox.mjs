@@ -60,7 +60,7 @@ for (const width of [375, 1366]) {
     for (const path of pages) {
         const mark = logs.length;
         await goto(BASE + path);
-        report.check(`firefox-${width}`, `${path} loads with the brand title`, (await js('document.title')).includes('AcuVista'));
+        report.check(`firefox-${width}`, `${path} loads with the brand title`, (await js('document.title')).includes('Insight Eye Services'));
         report.check(`firefox-${width}`, `${path} no horizontal scroll`, !(await overflow()), await js('document.documentElement.scrollWidth'));
         report.check(`firefox-${width}`, `${path} no console errors`, logs.length === mark, JSON.stringify(logs.slice(mark)));
         report.check(`firefox-${width}`, `${path} styles and fonts applied`, (await js("getComputedStyle(document.body).fontFamily")).includes('Inter'));

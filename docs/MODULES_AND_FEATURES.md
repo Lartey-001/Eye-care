@@ -1,6 +1,6 @@
 # Modules and Features
 
-**System:** AcuVista Eye Care Services, Booking & Management System
+**System:** Insight Eye Services, Booking & Management System
 **Status key:** ✅ complete and tested · ⚠️ complete, needs external configuration · ❌ not implemented
 
 The code location for each module is given so that a developer can find it quickly. Architecture details are in [ARCHITECTURE.md](ARCHITECTURE.md); routes are in [API_AND_ROUTES.md](API_AND_ROUTES.md); tables are in [DATABASE_DESIGN.md](DATABASE_DESIGN.md).
@@ -12,7 +12,7 @@ The code location for each module is given so that a developer can find it quick
 | Feature | Status | Notes / code |
 |---|---|---|
 | Home, About (vision, mission, values, objectives, motto), Services, Who we serve, How it works, Gallery, Contact | ✅ | `resources/views/public/*`, `Public\PageController` |
-| Services catalogue: six draft services with icons and "Enquire about this service" (opens the booking form with the service selected); home shows up to six; a professional fallback if none are active | ⚠️ | Draft wording pending formal confirmation (D-02). Content in Admin → Services; icons in `config/eyecare.php` |
+| Services catalogue (client, 29 Nov 2026): **Core Screening Services** (5 bookable services with icons and "Enquire about this service", which opens the booking form with the service selected) and **Data and Reporting Services** (4 information cards with a "Discuss reporting for your school" contact link). Home shows up to six core services; a professional fallback if none are active | ✅ | Content in Admin → Services (core) and `config/eyecare.php` → `data_services` (reporting). **The software does not implement** a school results dashboard, referral letters, per-student progress tracking or student-level analytics: see HANDOVER §3.3 |
 | Contact form (validation, rate limit, honeypot; emailed to the enquiries address) | ⚠️ | Needs email delivery. Enquiries are not stored (S-11) |
 | Privacy policy and terms | ⚠️ | Draft texts with a "Draft" notice until approved (`LEGAL_PAGES_DRAFT`) |
 | Company details from Settings or `.env` (name, contact, hours, logo) | ⚠️ | Contact details are **placeholders** until set |

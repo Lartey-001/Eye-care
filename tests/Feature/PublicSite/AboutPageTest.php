@@ -17,9 +17,9 @@ class AboutPageTest extends TestCase
         $response = $this->get(route('about'))->assertOk();
 
         $response->assertSeeInOrder([
-            'AcuVista Eye Care Services',
+            'Insight Eye Services',
             'Who we are',
-            'AcuVista Eye Care Services is a professional, accessible and community-oriented eye-care service provider.',
+            'Insight Eye Services is a professional, accessible and community-oriented eye-care service provider.',
             'Our motto', 'Clearer Vision, Healthier Lives.',
             'Our vision', $about['vision'],
             'Our mission', $about['mission'],
@@ -43,8 +43,9 @@ class AboutPageTest extends TestCase
 
         $this->assertSame(['Compassion', 'Excellence', 'Integrity', 'Accessibility', 'Innovation', 'Community Impact'], array_column($about['values'], 'title'));
         $this->assertCount(6, $about['objectives']);
-        $this->assertStringStartsWith('To become a trusted and leading provider of accessible eye-care services', $about['vision']);
-        $this->assertStringStartsWith('To promote better vision health', $about['mission']);
+        // The client's exact wording (29 Nov 2026).
+        $this->assertSame("A world where every schoolchild can see clearly and learn fully, with vision screening as a standard first step in every school's commitment to student health and academic success.", $about['vision']);
+        $this->assertSame("Insight Eye Services exists to ensure every student's vision is checked early and accurately, empowering schools to identify children who need eye care and connect them with timely support—so no child's learning is limited by an undetected vision problem.", $about['mission']);
     }
 
     public function test_the_statements_come_from_configuration_so_management_can_revise_them(): void

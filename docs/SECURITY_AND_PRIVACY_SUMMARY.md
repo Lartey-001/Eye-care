@@ -1,6 +1,6 @@
 # Security and Privacy Summary
 
-**System:** AcuVista Eye Care Services, Booking & Management System
+**System:** Insight Eye Services, Booking & Management System
 **Date:** 28 Nov 2026
 **For:** the owner, and whoever deploys and operates the system
 

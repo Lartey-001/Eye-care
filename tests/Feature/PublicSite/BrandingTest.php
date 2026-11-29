@@ -18,26 +18,26 @@ class BrandingTest extends TestCase
     {
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('<title>AcuVista Eye Care Services</title>', false)
-            ->assertSee('AcuVista')
-            ->assertSee('Eye Care Services')
+            ->assertSee('<title>Insight Eye Services</title>', false)
+            ->assertSee('Insight')
+            ->assertSee('Eye Services')
             ->assertSeeInOrder(['Clearer Vision,', 'Healthier Lives.'])
-            ->assertSee('&copy; '.now()->year.' AcuVista Eye Care Services', false)
+            ->assertSee('&copy; '.now()->year.' Insight Eye Services', false)
             ->assertSee('favicon.svg')
             ->assertDontSee('Laravel');
 
-        $this->get(route('contact'))->assertSee('<title>Contact us · AcuVista Eye Care Services</title>', false);
+        $this->get(route('contact'))->assertSee('<title>Contact us · Insight Eye Services</title>', false);
     }
 
     public function test_sign_in_client_and_admin_areas_carry_the_company_identity(): void
     {
-        $this->get(route('login'))->assertOk()->assertSee('AcuVista')->assertSee('· AcuVista Eye Care Services</title>', false);
+        $this->get(route('login'))->assertOk()->assertSee('Insight')->assertSee('· Insight Eye Services</title>', false);
 
         $this->actingAs(User::factory()->client()->create())
-            ->get(route('client.dashboard'))->assertOk()->assertSee('AcuVista')->assertDontSee('Laravel');
+            ->get(route('client.dashboard'))->assertOk()->assertSee('Insight')->assertDontSee('Laravel');
 
         $this->actingAs(User::factory()->adminWithTwoFactor()->create())
-            ->get(route('admin.dashboard'))->assertOk()->assertSee('AcuVista')->assertDontSee('Laravel');
+            ->get(route('admin.dashboard'))->assertOk()->assertSee('Insight')->assertDontSee('Laravel');
     }
 
     public function test_emails_use_the_company_name(): void
@@ -46,7 +46,7 @@ class BrandingTest extends TestCase
 
         $html = (string) (new BookingRequestReceived($booking))->toMail($booking->requesterNotifiable())->render();
 
-        $this->assertStringContainsString('AcuVista Eye Care Services', $html);
+        $this->assertStringContainsString('Insight Eye Services', $html);
         $this->assertStringNotContainsString('Laravel', $html);
     }
 
@@ -54,20 +54,20 @@ class BrandingTest extends TestCase
     {
         config(['eyecare.company.logo' => 'images/brand/logo.svg']);
 
-        $this->get(route('home'))->assertSee('src="'.asset('images/brand/logo.svg').'" alt="AcuVista Eye Care Services"', false);
+        $this->get(route('home'))->assertSee('src="'.asset('images/brand/logo.svg').'" alt="Insight Eye Services"', false);
     }
 
     public function test_the_company_name_and_motto_can_be_changed_in_settings(): void
     {
-        Setting::create(['key' => 'company.name', 'value' => 'AcuVista Eye Clinic']);
+        Setting::create(['key' => 'company.name', 'value' => 'Insight Eye Clinic']);
         Setting::create(['key' => 'company.motto', 'value' => 'See well, live well.']);
         $settings = app(SiteSettings::class);
         $settings->forget();
         $settings->apply();
 
-        $this->assertSame('AcuVista Eye Clinic', config('app.name'), 'Laravel\'s app name follows the company name.');
+        $this->assertSame('Insight Eye Clinic', config('app.name'), 'Laravel\'s app name follows the company name.');
         $this->get(route('home'))
-            ->assertSee('<title>AcuVista Eye Clinic</title>', false)
+            ->assertSee('<title>Insight Eye Clinic</title>', false)
             ->assertSeeInOrder(['See well,', 'live well.']);
     }
 }

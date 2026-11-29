@@ -488,3 +488,25 @@ Scope set by the owner: finish the application, security, content check, regress
 - Each card has an icon (`config/eyecare.php` → `service_icons`) and an "Enquire about this service" link that opens the booking form with the service selected. The Services page shows three columns on wide screens; home shows up to six.
 - **Development database:** the seeder was run (additive). With the owner's approval, the three older services (General eye screening, Comprehensive screening, test record F-23) were **deactivated, not deleted**. Their bookings are kept.
 - Tests: `HomePageTest`, `ServicesPageTest`, `ReferenceDataSeedersTest` updated or extended.
+
+### Rebrand to Insight Eye Services and new service catalogue (29 Nov 2026)
+
+The client supplied the official name, mission, vision and service catalogue. Historical entries above keep the name used at the time (AcuVista).
+
+- **Name:**
+  - `config/eyecare.php` defaults: "Insight Eye Services", short name "Insight". The text logo reads "Insight" over "EYE SERVICES".
+  - `.env.example` and the local `.env` `APP_NAME`, which also sets the email sender name.
+  - Settings hint, favicon comment, CSS comments.
+  - The Turnstile callback was renamed to the neutral `appTurnstileReady`.
+  - No view hard-coded the old name. No stored content or saved settings contained it.
+- **About:** the client's exact mission and vision. Introduction, values, objectives and motto are carried over, pending confirmation. Tagline and home hero copy redrafted from the client's mission (draft).
+- **Services:**
+  - 5 **Core Screening Services** in `ServicesSeeder` (bookable; client wording split into summary and description).
+  - 4 **Data and Reporting Services** in `config/eyecare.php` → `data_services` (information cards plus a contact link).
+  - The Services page is in two sections, with an updated non-diagnosis note.
+  - New inline icons: adjustments, cube, magnifying-glass, squares, swatch, trending-up.
+  - The seeder deactivates (never deletes) untouched earlier drafts. Applied to the development database.
+- **Gap documented:** the software has no school results dashboard, referral letters, per-student tracking or student-level analytics (HANDOVER §3.3).
+- **Tests:**
+  - Updated: BrandingTest, AboutPageTest, PublicPagesTest, ServicesPageTest, ReferenceDataSeedersTest.
+  - Browser scenarios now assert the new name. The internal `@acuvista.test` addresses of the test-only accounts are unchanged.

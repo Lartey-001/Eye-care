@@ -181,7 +181,7 @@ Online payments · EMR · individual results · diagnosis · prescriptions · SM
 
 | ID | Decision needed | Temporary default | Owner |
 |---|---|---|---|
-| D-01 | Company name, logo, colours, content + supply dates | ◐ Working name, motto, statements, palette and fonts supplied by the owner (AcuVista, 24 Nov 2026), formal management approval pending; **logo, photographs, contact details and remaining page text still to come** | Client |
+| D-01 | Company name, logo, colours, content + supply dates | ◐ **29 Nov 2026: the client supplied the official name Insight Eye Services, mission and vision, and the service catalogue (5 core screening + 4 data and reporting services).** Logo, contact details, photographs and remaining copy are still outstanding. Earlier: Working name, motto, statements, palette and fonts supplied by the owner (AcuVista, 24 Nov 2026), formal management approval pending; **logo, photographs, contact details and remaining page text still to come** | Client |
 | D-02 | Final services list | Seeded: the 4 services named in §4.2 | Client |
 | D-03 | Individual vs organisation booking fields | Fields as listed in §4.2 | Client |
 | D-04 | Account at submission, or guest + account later | Guest allowed (doc already describes guest flow) | Client |

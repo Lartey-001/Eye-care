@@ -144,7 +144,7 @@ await sleep(500);
 const mail = newMail();
 const subjects = [...mail.matchAll(/^Subject: (.+)$/gm)].map((m) => m[1].trim());
 report.check('email', 'emails sent during the client journey', subjects.length >= 4, subjects.join(' | '));
-report.check('email', 'all emails show the company name', !/Laravel/.test(mail) && /AcuVista/.test(mail));
+report.check('email', 'all emails show the company name', !/Laravel/.test(mail) && /Insight Eye Services/.test(mail) && !/AcuVista/.test(mail));
 report.check('email', 'every link in the emails points at the app URL', [...mail.matchAll(/href="([^"]+)"/g)].every((m) => m[1].startsWith('http://127.0.0.1:8001') || m[1].startsWith('mailto:') || m[1].startsWith('tel:')), [...mail.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).filter((h) => !h.startsWith('http://127.0.0.1:8001')).join(' '));
 writeFileSync(out('mail-client-journey.txt'), mail);
 

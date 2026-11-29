@@ -1,7 +1,7 @@
 # Administrator User Guide
 
-**System:** AcuVista Eye Care Services, Booking & Management System
-**For:** AcuVista staff who manage screening requests, schedules, the gallery and site settings
+**System:** Insight Eye Services, Booking & Management System
+**For:** Insight Eye Services staff who manage screening requests, schedules, the gallery and site settings
 
 ---
 

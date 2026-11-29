@@ -1,7 +1,7 @@
-# Handover Package: AcuVista Eye Care Services Booking & Management System
+# Handover Package: Insight Eye Services Booking & Management System
 
 **Date:** 28 Nov 2026
-**For:** the owner of AcuVista Eye Care Services, and whoever installs, operates or maintains the system
+**For:** the owner of Insight Eye Services, and whoever installs, operates or maintains the system
 **Requirement source:** *Eye_Care_Booking_and_Management_System_Client_Review_v1.1*
 
 ---
@@ -81,12 +81,13 @@ There are no paid services. The only external services needed are an **email pro
 | Contact-form enquiries are not stored (S-11); breached-password check (S-09) | Owner decisions |
 | Full script-source Content-Security-Policy (S-13) | Hardening after deployment |
 | Other minor and patch dependency updates (F-14). The Symfony security patches (S-14) **were applied on 28 Nov 2026**, and `composer audit` is clean | Routine maintenance; needs approval |
-| Removing the test sample service from the development database (F-23) | Needs approval |
+| **Data and Reporting Services are advertised, but the software does not implement them:** a results dashboard for schools, referral letters, per-student referral and follow-up tracking, and student-level analytics. The system has no student records. Its Reports module covers bookings and aggregate figures (people screened, referrals made) for administrators only | **Gap.** The services page presents these as the organisation's offerings, delivered under each school's agreed reporting arrangement, with a contact link. Building them would be a new, significant scope (student data, consent, school logins) needing client requirements and a privacy assessment |
+| Who we serve, How it works and home page copy still describe individuals, workplaces, churches and communities alongside schools. The booking system supports all these request types | Client to confirm whether to keep the broader audience or narrow the copy to schools |
 | Testing on physical phones and tablets, Safari, Chrome, screen readers | Needs devices or assistive technology |
 | Email delivery to real inboxes | Needs the email provider |
 | Owner's visual approval; acceptance sign-off; admin training | Owner |
-| **Business rules built on development defaults awaiting client confirmation** ([REQUIREMENTS_CHECKLIST.md](REQUIREMENTS_CHECKLIST.md) §6): services catalogue: six owner-supplied drafts, not yet formally confirmed (D-02); booking fields (D-03), approval and assignment roles (D-05), cancellation window of 48 h (D-07), status rules (D-08, Q-01–Q-04), gallery categories (D-09), consent procedure (D-10), report figures (D-12), exports (D-14), one-day activities (Q-06), session timeout of 120 min (Q-11), password policy (Q-10) | Client confirmation. Most are configurable in Settings or `.env` |
-| Company statements (vision, mission, values, objectives, motto) supplied by the owner but **not formally approved** (D-01, readiness 5.2) | Owner approval |
+| **Business rules built on development defaults awaiting client confirmation** ([REQUIREMENTS_CHECKLIST.md](REQUIREMENTS_CHECKLIST.md) §6): services catalogue supplied by the client on 29 Nov 2026 (D-02, done); booking fields (D-03), approval and assignment roles (D-05), cancellation window of 48 h (D-07), status rules (D-08, Q-01–Q-04), gallery categories (D-09), consent procedure (D-10), report figures (D-12), exports (D-14), one-day activities (Q-06), session timeout of 120 min (Q-11), password policy (Q-10) | Client confirmation. Most are configurable in Settings or `.env` |
+| **Branding (29 Nov 2026):** official name **Insight Eye Services**, mission and vision from the client (exact wording). Still to confirm: the **motto** "Clearer Vision, Healthier Lives." (carried over from the earlier working identity), the draft **tagline**, the About-page introduction, the six values and six objectives (earlier working content), and the colour palette (kept from the earlier identity). The **logo** is a text placeholder; supply a logo file and set `COMPANY_LOGO` | Client confirmation / logo file |
 
 ### 3.4 Blocking handover or public launch
 

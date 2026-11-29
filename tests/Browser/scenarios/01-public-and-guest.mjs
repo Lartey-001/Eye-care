@@ -18,7 +18,7 @@ for (const [width, label] of [[1280, 'desktop'], [768, 'tablet'], [360, 'phone']
         const before = page.problems.length;
         await page.goto(BASE + path);
         const title = await page.eval('document.title');
-        report.check(`public-${label}`, `${path} has a branded title`, title.includes('AcuVista'), title);
+        report.check(`public-${label}`, `${path} has a branded title`, title.includes('Insight Eye Services'), title);
         report.check(`public-${label}`, `${path} has no horizontal scroll at ${width}px`, !(await page.overflowsHorizontally()), await page.eval('document.documentElement.scrollWidth'));
         const problems = page.problems.slice(before);
         report.check(`public-${label}`, `${path} has no JS errors or failed requests`, problems.length === 0, JSON.stringify(problems));

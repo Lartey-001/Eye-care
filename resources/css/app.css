@@ -10,8 +10,9 @@
 @custom-variant js (&:where(.js, .js *));
 
 /*
- * Design tokens: AcuVista Eye Care Services brand (approved working identity, 24 Nov 2026).
- *   Deep Navy #102B46 (primary)  → ink-950     AcuVista Teal #159EAD (secondary) → brand-500
+ * Design tokens: Insight Eye Services. Palette carried over from the earlier working identity (24 Nov 2026);
+ * the client has not supplied new colours.
+ *   Deep Navy #102B46 (primary)  → ink-950     Teal #159EAD (secondary) → brand-500
  *   Aqua #51D2C1 (accent)        → aqua-400    Soft White #F3F8FA (background)   → slate-50 / ink-50
  *   Slate Grey #526575 (supporting text) → slate-600
  * Interactive elements use the darker teal shades (brand-700: 5.9:1 on white) so text stays readable.
@@ -22,7 +23,7 @@
         'Noto Color Emoji';
     --font-display: 'Manrope', 'Inter', ui-sans-serif, system-ui, sans-serif;
 
-    /* Secondary brand: AcuVista Teal (#159EAD = 500); 700+ for text and buttons */
+    /* Secondary brand: Teal (#159EAD = 500); 700+ for text and buttons */
     --color-brand-50: #f1f9fa;
     --color-brand-100: #def1f4;
     --color-brand-200: #b9e2e6;

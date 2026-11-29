@@ -15,12 +15,12 @@ class ReferenceDataSeedersTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_services_seeder_creates_the_six_draft_services_in_order(): void
+    public function test_services_seeder_creates_the_five_core_screening_services_in_order(): void
     {
         $this->seed(ServicesSeeder::class);
 
         $this->assertSame(
-            ['Vision Screening', 'School Eye Screening Programmes', 'Corporate and Workplace Eye Screening', 'Community Eye Screening', 'Eye Health Education and Awareness', 'Organisational Eye Care Programmes'],
+            ['Visual Acuity Assessment', 'Colour Vision Testing', 'Depth Perception and Binocular Vision Assessment', 'Refraction Assessment', 'Anterior and Posterior Eye Examination'],
             Service::bookable()->pluck('name')->all(),
         );
         $this->assertSame(0, Service::whereNotNull('typical_duration_minutes')->count(), 'No durations until the company confirms them.');
@@ -29,27 +29,24 @@ class ReferenceDataSeedersTest extends TestCase
     public function test_services_seeder_is_idempotent_and_keeps_administrator_edits(): void
     {
         $this->seed(ServicesSeeder::class);
-        Service::where('slug', 'vision-screening')->update(['name' => 'Vision testing', 'summary' => 'Edited by an administrator.']);
+        Service::where('slug', 'refraction-assessment')->update(['name' => 'Refraction check']);
 
         $this->seed(ServicesSeeder::class);
 
-        $this->assertSame(6, Service::count());
-        $this->assertSame('Vision testing', Service::where('slug', 'vision-screening')->value('name'));
+        $this->assertSame(5, Service::count());
+        $this->assertSame('Refraction check', Service::where('slug', 'refraction-assessment')->value('name'));
     }
 
-    public function test_services_seeder_updates_unedited_services_from_the_earlier_catalogue_and_leaves_others_alone(): void
+    public function test_services_seeder_deactivates_unedited_earlier_drafts_but_never_edited_or_deleted_services(): void
     {
-        Service::factory()->create(['slug' => 'vision-screening', 'name' => 'Vision screening', 'summary' => 'Visual acuity testing to identify short- or long-sightedness and other vision problems.', 'typical_duration_minutes' => 120]);
-        Service::factory()->create(['slug' => 'general-eye-screening', 'name' => 'General eye screening']);
+        $untouched = Service::factory()->create(['slug' => 'school-eye-screening', 'summary' => 'Organised screening programmes for schools to promote eye health among students and encourage early identification of possible vision problems.']);
+        $edited = Service::factory()->create(['slug' => 'general-eye-screening', 'summary' => 'Our own wording, edited by an administrator.']);
 
         $this->seed(ServicesSeeder::class);
 
-        $vision = Service::where('slug', 'vision-screening')->first();
-        $this->assertSame('Vision Screening', $vision->name);
-        $this->assertSame(10, $vision->sort_order);
-        $this->assertNull($vision->typical_duration_minutes);
-        $this->assertTrue(Service::where('slug', 'general-eye-screening')->value('is_active'), 'Earlier services are not removed or deactivated automatically.');
-        $this->assertSame(7, Service::count());
+        $this->assertFalse($untouched->fresh()->is_active, 'An untouched earlier draft is deactivated.');
+        $this->assertTrue($edited->fresh()->is_active, 'An edited service is left alone.');
+        $this->assertSame(7, Service::count(), 'Nothing is deleted.');
     }
 
     public function test_gallery_categories_seeder_creates_the_suggested_categories_once(): void

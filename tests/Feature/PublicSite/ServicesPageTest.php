@@ -3,6 +3,7 @@
 namespace Tests\Feature\PublicSite;
 
 use App\Models\Service;
+use Database\Seeders\ServicesSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -37,22 +38,38 @@ class ServicesPageTest extends TestCase
         $this->get(route('services'))
             ->assertDontSee('Paused service')
             ->assertDontSee('Retired service')
-            ->assertSee('Tell us what your group needs')
+            ->assertSee('Tell us what your school needs')
             ->assertDontSee('listed here soon');
     }
 
-    public function test_each_card_has_its_icon_and_an_enquiry_link_that_preselects_the_service(): void
+    public function test_core_services_have_their_icon_and_an_enquiry_link_that_preselects_the_service(): void
     {
-        Service::factory()->create(['name' => 'School Eye Screening Programmes', 'slug' => 'school-eye-screening']);
+        Service::factory()->create(['name' => 'Colour Vision Testing', 'slug' => 'colour-vision-testing']);
 
         $this->get(route('services'))
+            ->assertSee('Core Screening Services')
             ->assertSee('Enquire about this service')
-            ->assertSee(route('booking.create', ['service' => 'school-eye-screening']), false)
-            ->assertSee('M4.26 10.147', false);
+            ->assertSee(route('booking.create', ['service' => 'colour-vision-testing']), false)
+            ->assertSee('M4.098 19.902', false);
+    }
+
+    public function test_the_seeded_catalogue_shows_both_categories_with_the_client_wording(): void
+    {
+        $this->seed(ServicesSeeder::class);
+
+        $response = $this->get(route('services'))->assertOk()
+            ->assertSeeInOrder(['Core Screening Services', 'Visual Acuity Assessment', 'Anterior and Posterior Eye Examination', 'Data and Reporting Services', 'Instant Results Dashboard', 'Referral Letters', 'Progress Tracking', 'Analytics and Insights'])
+            ->assertSee('Evaluates how clearly students can see at different distances using standardised vision charts.')
+            ->assertSee('subject to appropriate clinical evaluation.')
+            ->assertSee(route('contact', ['subject' => 'partnership']), false);
+
+        foreach (config('eyecare.data_services') as $item) {
+            $response->assertSee($item['text']);
+        }
     }
 
     public function test_it_states_that_screening_is_not_a_diagnosis(): void
     {
-        $this->get(route('services'))->assertSee('They are not a diagnosis');
+        $this->get(route('services'))->assertSee('Screening results are not a diagnosis');
     }
 }

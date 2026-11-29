@@ -9,7 +9,7 @@
  * (StoreBookingRequest → TurnstileToken rule, verified with Cloudflare). Without JavaScript Turnstile cannot run,
  * exactly as before.
  */
-const SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=acuvistaTurnstileReady';
+const SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=appTurnstileReady';
 const FALLBACK_DELAY_MS = 3000;
 
 export default function turnstile(container) {
@@ -38,7 +38,7 @@ export default function turnstile(container) {
             render();
             return;
         }
-        window.acuvistaTurnstileReady = render;
+        window.appTurnstileReady = render;
         const script = document.createElement('script');
         script.src = SCRIPT;
         script.async = true;

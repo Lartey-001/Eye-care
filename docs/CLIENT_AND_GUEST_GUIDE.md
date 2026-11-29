@@ -1,6 +1,6 @@
 # Client and Guest User Guide
 
-**System:** AcuVista Eye Care Services, Booking & Management System
+**System:** Insight Eye Services, Booking & Management System
 **For:** people and organisations requesting an eye screening (also suitable as the basis for a help page)
 
 ---
@@ -12,9 +12,9 @@
 | How | **Request a screening** on any page | Register, then **New request** in My account |
 | Follow your request | **Track a request** with your reference and email address | **My bookings** shows every request and its history |
 | Answer a proposed alternative | Accept or Decline buttons in the email | In the email, or on the booking page |
-| Cancel | Contact AcuVista | **Cancel** on the booking page, up to 48 hours before the activity (the default) |
+| Cancel | Contact Insight Eye Services | **Cancel** on the booking page, up to 48 hours before the activity (the default) |
 
-Either way, **a request is not a confirmed booking.** AcuVista reviews every request and confirms the date or suggests another.
+Either way, **a request is not a confirmed booking.** Insight Eye Services reviews every request and confirms the date or suggests another.
 
 ## 2. Requesting a screening (guest)
 
@@ -33,7 +33,7 @@ Either way, **a request is not a confirmed booking.** AcuVista reviews every req
 
 1. Click **Track a request** in the website footer, or go to `/track`.
 2. Enter your reference and the email address you used. Capital letters don't matter.
-3. You see the current status, any message from AcuVista and the arranged date, time and venue.
+3. You see the current status, any message from Insight Eye Services and the arranged date, time and venue.
 
 For your privacy, the details only appear when the reference and email address match.
 

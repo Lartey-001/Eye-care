@@ -18,8 +18,8 @@ class PublicPagesTest extends TestCase
     {
         return [
             'home' => ['home', 'Clearer Vision,'],
-            'about' => ['about', 'AcuVista Eye Care Services'],
-            'services' => ['services', 'Our screening and eye-health services'],
+            'about' => ['about', 'Insight Eye Services'],
+            'services' => ['services', 'School vision screening and reporting'],
             'who we serve' => ['who-we-serve', 'Eye care for individuals and groups of every size'],
             'how it works' => ['how-it-works', 'A clear process from request to screening day'],
             'gallery' => ['gallery', 'Our screening activities'],

@@ -187,9 +187,9 @@ stateDiagram-v2
 
 ## 8. Design system and frontend — Implemented
 
-**Tokens** (`resources/css/app.css`, `@theme`): AcuVista palette (24 Nov 2026).
+**Tokens** (`resources/css/app.css`, `@theme`): Palette from the earlier working identity (24 Nov 2026), kept for Insight Eye Services.
 - `ink`: Deep Navy, `ink-950` = #102B46. The primary colour, used for headings, dark surfaces, the logo mark and the footer.
-- `brand`: AcuVista Teal, `brand-500` = #159EAD. The secondary colour. Buttons, links and focus rings use `brand-600`/`700` so text keeps at least 4.5:1 contrast.
+- `brand`: Teal, `brand-500` = #159EAD. The secondary colour. Buttons, links and focus rings use `brand-600`/`700` so text keeps at least 4.5:1 contrast.
 - `aqua`: Aqua, `aqua-400` = #51D2C1. The accent, used for highlights on dark backgrounds.
 - `slate-50`: Soft White #F3F8FA (backgrounds). `slate-600`: Slate Grey #526575 (supporting text).
 - `accent` (amber): warnings only.
@@ -244,7 +244,7 @@ config/eyecare.php        Company identity, About statements, booking rules, gal
 database/                 17 migrations, factories (every model), seeders (roles, services, gallery categories, demo users)
 public/favicon.svg        Temporary brand icon
 resources/
-  css/app.css             Tailwind 4 theme (AcuVista tokens)
+  css/app.css             Tailwind 4 theme (brand tokens)
   js/app.js + modules/    Progressive-enhancement modules loaded per [data-module]
   views/                  components/{layouts,ui,form,site}, public, auth, client, admin, emails, errors, partials
 tests/                    Feature/{Admin,Auth,Booking,DataModel,Gallery,Portal,PublicSite,Workflow}, Unit

@@ -5,7 +5,7 @@
     $mottoRest = \Illuminate\Support\Str::contains($company['motto'], ', ') ? \Illuminate\Support\Str::after($company['motto'], ', ') : null;
 @endphp
 
-<x-layouts.public :description="$company['name'].': book professional eye-screening services for individuals, schools, workplaces, churches, NGOs and communities. Request a screening online and we will confirm the details with you.'">
+<x-layouts.public :description="$company['name'].': school vision screening, referrals and reporting, so every student can see clearly and learn fully. Request a screening online and we will confirm the details with you.'">
     {{-- Hero --}}
     <section class="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white">
         <div aria-hidden="true" class="pointer-events-none absolute -top-40 -left-32 size-[30rem] rounded-full bg-brand-100/50 blur-3xl"></div>
@@ -20,7 +20,7 @@
                     {{ $mottoLead }}@if ($mottoRest) <span class="text-brand-700">{{ $mottoRest }}</span>@endif
                 </h1>
                 <p class="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-                    {{ $company['short_name'] }} makes quality eye care easier to reach. We bring eye screening and eye-health awareness to individuals, schools, workplaces, churches, NGOs and communities.
+                    {{ $company['name'] }} helps schools check every student's vision early and accurately, so children who need eye care are identified and connected with timely support. We also work with organisations and community groups.
                     Request a screening online, and our team will review it and agree the details with you.
                 </p>
                 <div class="mt-8 flex flex-wrap gap-3">
@@ -69,9 +69,9 @@
         <div class="mx-auto max-w-7xl">
             <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <x-site.section-heading
-                    eyebrow="Our services"
-                    title="Screening and eye-health programmes"
-                    description="From quick vision checks to awareness programmes, each activity is planned around your group and location."
+                    eyebrow="Core screening services"
+                    title="Vision screening for schools"
+                    description="From visual acuity to eye health checks, each programme is planned around the school's timetable and number of students, with referrals and reporting to follow."
                 />
                 <x-ui.button :href="route('services')" variant="secondary" icon="arrow-right" class="self-start sm:self-auto">All services</x-ui.button>
             </div>

@@ -25,8 +25,8 @@ A repeatable checklist of the main user journeys for a human tester. Run it befo
 
 | ID | Description | Steps | Expected result | Actual result | Status |
 |---|---|---|---|---|---|
-| PUB-01 | Home page | Open `/` | AcuVista logo, motto heading, request and "How it works" buttons; no errors | As expected (Edge + FF) | Pass |
-| PUB-02 | Main navigation | Click each menu link (Services, Who we serve, How it works, Gallery, About, Contact) | Each page opens with a title "… · AcuVista Eye Care Services" | As expected | Pass |
+| PUB-01 | Home page | Open `/` | Insight Eye Services text logo, motto heading, request and "How it works" buttons; no errors | As expected (Edge + FF) | Pass |
+| PUB-02 | Main navigation | Click each menu link (Services, Who we serve, How it works, Gallery, About, Contact) | Each page opens with a title "… · Insight Eye Services" | As expected | Pass |
 | PUB-03 | Phone menu | At 390 px tap the menu button, then Escape, then a link | Menu opens; Escape closes it and focus returns to the button; link navigates | As expected (Edge + FF) | Pass |
 | PUB-04 | About page | Open `/about` | Introduction, motto, vision, mission, 6 values, 6 objectives | As expected | Pass |
 | PUB-05 | Services | Open `/services` | Active services with duration/capacity; "Request a screening" buttons | As expected | Pass |

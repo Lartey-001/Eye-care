@@ -1,6 +1,6 @@
 # Production Readiness Checklist
 
-**System:** AcuVista Eye Care Services, Booking & Management System
+**System:** Insight Eye Services, Booking & Management System
 **Baseline:** Phase 6.1 audit, 25 Nov 2026 ([FINAL_SYSTEM_AUDIT.md](FINAL_SYSTEM_AUDIT.md)); updated after Phase 6.2 QA, 27 Nov 2026 ([PHASE_6_2_QA_REPORT.md](PHASE_6_2_QA_REPORT.md)), and Phase 6.3 review, 27 Nov 2026 ([PHASE_6_3_VISUAL_ACCESSIBILITY_REPORT.md](PHASE_6_3_VISUAL_ACCESSIBILITY_REPORT.md))
 **Status key:** ☑ Done · ◐ In progress / partly done · ☐ Not started · ⊘ Not applicable or decided against · 🔒 Needs an owner decision or external input
 
@@ -70,13 +70,13 @@ Update this checklist as each Phase 6 part is completed. "Part" is where the ite
 
 | # | Item | Status | Part | Notes |
 |---|---|---|---|---|
-| 5.1 | Company name and identity on every page and email | ☑ | — | AcuVista (working name) |
+| 5.1 | Company name and identity on every page and email | ☑ | — | **Insight Eye Services** (official name from the client, 29 Nov 2026; replaced the working name AcuVista). Logo still a text placeholder (5.4) |
 | 5.2 | Formal approval of vision, mission, values, objectives, motto | 🔒 | 6.5 | Owner-supplied working content |
 | 5.3 | Real contact details (email, phone, address, hours) | 🔒 | 6.5 | Placeholders now |
 | 5.4 | Official logo (+ light version) and favicon | 🔒 | 6.5 | Text logo now |
 | 5.5 | Real photographs with consent records | 🔒 | 6.5 | Placeholders now |
 | 5.6 | Page copy reviewed (home, services, who we serve, how it works, FAQ) | 🔒 | 6.5 | Developer-written |
-| 5.7 | Final services list (D-02) | ◐ | 6.5 | Six draft services supplied by the owner (29 Nov 2026), in `ServicesSeeder`; formal confirmation of the catalogue pending. No durations, prices or clinical claims |
+| 5.7 | Final services list (D-02) | ☑ | 6.5 | Client catalogue (29 Nov 2026): 5 core screening services and 4 data and reporting services, the client's wording. Live site: run the services seeder once (installation guide) |
 | 5.8 | Privacy policy and terms approved; `LEGAL_PAGES_DRAFT=false` | 🔒 | 6.5 | — |
 | 5.9 | Booking rules confirmed (cancellation window, reminder timing, feedback window) | 🔒 | 6.5 | Settings page |
 

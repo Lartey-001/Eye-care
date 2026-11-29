@@ -19,10 +19,13 @@ return [
      * Blank values in .env fall back to these defaults (`?:`), so an empty key never blanks the website.
      */
     'company' => [
-        'name' => env('COMPANY_NAME') ?: 'AcuVista Eye Care Services',
-        'short_name' => env('COMPANY_SHORT_NAME') ?: 'AcuVista',
+        // Official name supplied by the client (29 Nov 2026), replacing the earlier working name.
+        'name' => env('COMPANY_NAME') ?: 'Insight Eye Services',
+        'short_name' => env('COMPANY_SHORT_NAME') ?: 'Insight',
+        // Motto carried over from the earlier working identity; the client has not supplied a new one (to confirm).
         'motto' => env('COMPANY_MOTTO') ?: 'Clearer Vision, Healthier Lives.',
-        'tagline' => env('COMPANY_TAGLINE') ?: 'Accessible eye screening and eye-health awareness for individuals, schools, workplaces and communities.',
+        // Draft tagline derived from the client's mission and vision (29 Nov 2026); to confirm.
+        'tagline' => env('COMPANY_TAGLINE') ?: 'School vision screening, referrals and reporting, so every student can see clearly and learn fully.',
         'positioning' => 'A professional, accessible and community-oriented eye-care service provider.',
         'promise' => 'To make quality eye-care services more accessible while promoting awareness, early attention to eye-health concerns and better vision health.',
 
@@ -40,7 +43,8 @@ return [
     ],
 
     /*
-    | About-us statements: working content supplied by the owner (24 Nov 2026); formal management approval pending.
+    | About-us statements. Vision and mission: the client's wording (29 Nov 2026). Introduction, values and objectives:
+    | earlier working content (24 Nov 2026), kept until the client supplies replacements; review for the school focus.
     | ":company" in the introduction is replaced with the company name. The motto is company.motto.
     | Value icons must be names from resources/views/components/ui/icon.blade.php.
     */
@@ -51,9 +55,10 @@ return [
             'Each activity is planned with the organisation or person who requests it, and anyone who needs further care is referred for a full examination.',
         ],
 
-        'vision' => 'To become a trusted and leading provider of accessible eye-care services, contributing to a society where everyone has the opportunity to enjoy better vision and healthier lives.',
+        // Vision and mission: the client's exact wording (29 Nov 2026).
+        'vision' => 'A world where every schoolchild can see clearly and learn fully, with vision screening as a standard first step in every school\'s commitment to student health and academic success.',
 
-        'mission' => 'To promote better vision health by providing accessible, reliable and quality eye-care services, raising awareness about eye health, encouraging early detection of vision problems and bringing essential eye-care initiatives to individuals and communities.',
+        'mission' => 'Insight Eye Services exists to ensure every student\'s vision is checked early and accurately, empowering schools to identify children who need eye care and connect them with timely support—so no child\'s learning is limited by an undetected vision problem.',
 
         'values' => [
             ['icon' => 'heart', 'title' => 'Compassion', 'text' => 'Treating every individual with care, dignity and respect.'],
@@ -125,12 +130,42 @@ return [
      */
     'service_icons' => [
         'default' => 'eye',
-        'vision-screening' => 'eye',
-        'school-eye-screening' => 'academic-cap',
-        'workplace-eye-screening' => 'building-office',
-        'community-eye-screening' => 'user-group',
-        'eye-health-awareness-programme' => 'megaphone',
-        'organisational-eye-care-programmes' => 'building-library',
+        'visual-acuity-assessment' => 'eye',
+        'colour-vision-testing' => 'swatch',
+        'depth-perception-binocular-vision' => 'cube',
+        'refraction-assessment' => 'adjustments',
+        'anterior-posterior-eye-examination' => 'magnifying-glass',
+    ],
+
+    /*
+     * "Data and Reporting Services" on the Services page: the client's service offerings (29 Nov 2026), shown as
+     * information with an enquiry link, not as bookable services.
+     *
+     * The booking system itself does NOT provide a school results dashboard, referral letters or per-student progress
+     * tracking. Its Reports module covers booking and aggregate screening figures only (see docs/HANDOVER.md).
+     * Icons must be names from resources/views/components/ui/icon.blade.php.
+     */
+    'data_services' => [
+        [
+            'icon' => 'squares',
+            'title' => 'Instant Results Dashboard',
+            'text' => 'Provides an organised digital view of screening outcomes, allowing authorised school representatives and programme administrators to access available results and screening summaries efficiently.',
+        ],
+        [
+            'icon' => 'document-text',
+            'title' => 'Referral Letters',
+            'text' => 'Provides formal documentation for students whose screening findings indicate the need for further professional eye examination. Referral letters help parents and guardians understand the recommended next steps and seek appropriate eye-care services.',
+        ],
+        [
+            'icon' => 'trending-up',
+            'title' => 'Progress Tracking',
+            'text' => 'Supports the monitoring of students\' referral and follow-up progress, helping authorised stakeholders understand whether recommended eye-care assessments and interventions have been pursued.',
+        ],
+        [
+            'icon' => 'chart',
+            'title' => 'Analytics and Insights',
+            'text' => 'Transforms screening information into meaningful reports and statistical summaries. Schools and programme organisers can use these insights to understand screening coverage, identify common vision concerns and support informed planning.',
+        ],
     ],
 
     'gallery' => [

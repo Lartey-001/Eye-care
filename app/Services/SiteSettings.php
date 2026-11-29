@@ -36,7 +36,7 @@ class SiteSettings
     {
         return [
             'company.name' => ['group' => 'Organisation details', 'label' => 'Organisation name', 'type' => 'text', 'rules' => ['required', 'string', 'max:100']],
-            'company.short_name' => ['group' => 'Organisation details', 'label' => 'Short name', 'type' => 'text', 'rules' => ['required', 'string', 'max:40'], 'hint' => 'Shown large in the text logo, e.g. AcuVista.'],
+            'company.short_name' => ['group' => 'Organisation details', 'label' => 'Short name', 'type' => 'text', 'rules' => ['required', 'string', 'max:40'], 'hint' => 'Shown large in the text logo, e.g. Insight.'],
             'company.motto' => ['group' => 'Organisation details', 'label' => 'Motto', 'type' => 'text', 'rules' => ['required', 'string', 'max:120']],
             'company.tagline' => ['group' => 'Organisation details', 'label' => 'Tagline', 'type' => 'text', 'rules' => ['required', 'string', 'max:200'], 'hint' => 'Shown on the home page and in search results.'],
             'company.email' => ['group' => 'Organisation details', 'label' => 'Public email address', 'type' => 'email', 'rules' => ['required', 'email', 'max:255']],
