@@ -78,10 +78,12 @@
 
             @if ($services->isEmpty())
                 <x-ui.card class="mt-10">
-                    <x-ui.empty-state icon="clipboard-check" title="Our services will be listed here soon" description="In the meantime, contact us and we will be glad to tell you what we offer." />
+                    <x-ui.empty-state icon="clipboard-check" title="Tell us what your group needs" description="We plan vision screening and eye-health awareness activities for schools, workplaces, organisations and communities. Send a request and we will advise you on the right programme.">
+                        <x-site.request-button variant="secondary" />
+                    </x-ui.empty-state>
                 </x-ui.card>
             @else
-                <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($services as $service)
                         @include('public.partials.service-card', ['service' => $service, 'compact' => true])
                     @endforeach

@@ -480,3 +480,11 @@ Scope set by the owner: finish the application, security, content check, regress
   - One interrupted 06 rerun was discarded: a configuration edit briefly broke `config/session.php` (fixed within seconds), causing 18 HTTP 500s.
 - **New documents:** `HANDOVER.md`, `MODULES_AND_FEATURES.md`, `ADMIN_USER_GUIDE.md`, `CLIENT_AND_GUEST_GUIDE.md`, `INSTALLATION_AND_DEPLOYMENT.md`, `SECURITY_AND_PRIVACY_SUMMARY.md`, `FINAL_QA_REPORT.md`.
 - **Open decisions:** Q-12 capacity, D-13 retention, legal texts, company content, and confirmation of the development defaults (REQUIREMENTS_CHECKLIST §6).
+
+### Services catalogue (29 Nov 2026)
+
+- The "Our services will be listed here soon" empty state appeared on an installation with no active services. It is replaced, on both the home and Services pages, by "Tell us what your group needs" with request and contact buttons.
+- **Six draft services** supplied by the owner were added to `ServicesSeeder`. They carry no durations, prices or clinical claims. Existing services keep administrator edits; the two still showing the earlier default wording are updated, including their order.
+- Each card has an icon (`config/eyecare.php` → `service_icons`) and an "Enquire about this service" link that opens the booking form with the service selected. The Services page shows three columns on wide screens; home shows up to six.
+- **Development database:** the seeder was run (additive). With the owner's approval, the three older services (General eye screening, Comprehensive screening, test record F-23) were **deactivated, not deleted**. Their bookings are kept.
+- Tests: `HomePageTest`, `ServicesPageTest`, `ReferenceDataSeedersTest` updated or extended.

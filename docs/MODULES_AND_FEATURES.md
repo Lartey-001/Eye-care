@@ -12,6 +12,7 @@ The code location for each module is given so that a developer can find it quick
 | Feature | Status | Notes / code |
 |---|---|---|
 | Home, About (vision, mission, values, objectives, motto), Services, Who we serve, How it works, Gallery, Contact | ✅ | `resources/views/public/*`, `Public\PageController` |
+| Services catalogue: six draft services with icons and "Enquire about this service" (opens the booking form with the service selected); home shows up to six; a professional fallback if none are active | ⚠️ | Draft wording pending formal confirmation (D-02). Content in Admin → Services; icons in `config/eyecare.php` |
 | Contact form (validation, rate limit, honeypot; emailed to the enquiries address) | ⚠️ | Needs email delivery. Enquiries are not stored (S-11) |
 | Privacy policy and terms | ⚠️ | Draft texts with a "Draft" notice until approved (`LEGAL_PAGES_DRAFT`) |
 | Company details from Settings or `.env` (name, contact, hours, logo) | ⚠️ | Contact details are **placeholders** until set |

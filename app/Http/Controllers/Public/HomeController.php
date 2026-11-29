@@ -15,7 +15,7 @@ class HomeController extends Controller
     public function __invoke(): View
     {
         return view('public.home', [
-            'services' => Service::bookable()->limit(4)->get(),
+            'services' => Service::bookable()->limit(6)->get(),
             'galleryPreview' => GalleryEntry::published()->with('category')->latest('published_at')->limit(6)->get(),
             'impact' => $this->impactFigures(),
         ]);

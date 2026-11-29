@@ -14,21 +14,24 @@ class HomePageTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_it_highlights_up_to_four_active_services(): void
+    public function test_it_highlights_up_to_six_active_services(): void
     {
-        Service::factory()->count(5)->sequence(fn ($sequence) => ['name' => 'Service '.($sequence->index + 1), 'sort_order' => $sequence->index])->create();
+        Service::factory()->count(7)->sequence(fn ($sequence) => ['name' => 'Service '.($sequence->index + 1), 'sort_order' => $sequence->index])->create();
         Service::factory()->inactive()->create(['name' => 'Withdrawn service']);
 
         $this->get(route('home'))
             ->assertSee('Service 1')
-            ->assertSee('Service 4')
-            ->assertDontSee('Service 5')
+            ->assertSee('Service 6')
+            ->assertDontSee('Service 7')
             ->assertDontSee('Withdrawn service');
     }
 
-    public function test_it_shows_an_empty_state_when_no_services_exist(): void
+    public function test_without_services_it_invites_a_request_instead_of_a_placeholder(): void
     {
-        $this->get(route('home'))->assertSee('Our services will be listed here soon');
+        $this->get(route('home'))
+            ->assertSee('Tell us what your group needs')
+            ->assertDontSee('listed here soon')
+            ->assertSee(route('booking.create'), false);
     }
 
     public function test_gallery_preview_shows_only_published_photographs(): void

@@ -85,7 +85,7 @@ There are no paid services. The only external services needed are an **email pro
 | Testing on physical phones and tablets, Safari, Chrome, screen readers | Needs devices or assistive technology |
 | Email delivery to real inboxes | Needs the email provider |
 | Owner's visual approval; acceptance sign-off; admin training | Owner |
-| **Business rules built on development defaults awaiting client confirmation** ([REQUIREMENTS_CHECKLIST.md](REQUIREMENTS_CHECKLIST.md) §6): final services list (D-02), booking fields (D-03), approval and assignment roles (D-05), cancellation window of 48 h (D-07), status rules (D-08, Q-01–Q-04), gallery categories (D-09), consent procedure (D-10), report figures (D-12), exports (D-14), one-day activities (Q-06), session timeout of 120 min (Q-11), password policy (Q-10) | Client confirmation. Most are configurable in Settings or `.env` |
+| **Business rules built on development defaults awaiting client confirmation** ([REQUIREMENTS_CHECKLIST.md](REQUIREMENTS_CHECKLIST.md) §6): services catalogue: six owner-supplied drafts, not yet formally confirmed (D-02); booking fields (D-03), approval and assignment roles (D-05), cancellation window of 48 h (D-07), status rules (D-08, Q-01–Q-04), gallery categories (D-09), consent procedure (D-10), report figures (D-12), exports (D-14), one-day activities (Q-06), session timeout of 120 min (Q-11), password policy (Q-10) | Client confirmation. Most are configurable in Settings or `.env` |
 | Company statements (vision, mission, values, objectives, motto) supplied by the owner but **not formally approved** (D-01, readiness 5.2) | Owner approval |
 
 ### 3.4 Blocking handover or public launch

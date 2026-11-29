@@ -13,14 +13,17 @@
                 <x-ui.card>
                     <x-ui.empty-state
                         icon="clipboard-check"
-                        title="Our services will be listed here soon"
-                        description="In the meantime, contact us and we will be glad to tell you what we offer."
+                        title="Tell us what your group needs"
+                        description="We plan vision screening and eye-health awareness activities for schools, workplaces, organisations and communities. Send a request or contact us and we will advise you on the right programme."
                     >
-                        <x-ui.button :href="route('contact')" variant="secondary">Contact us</x-ui.button>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <x-site.request-button />
+                            <x-ui.button :href="route('contact')" variant="secondary">Contact us</x-ui.button>
+                        </div>
                     </x-ui.empty-state>
                 </x-ui.card>
             @else
-                <div class="grid gap-6 md:grid-cols-2">
+                <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                     @foreach ($services as $service)
                         @include('public.partials.service-card', ['service' => $service, 'headingLevel' => 2])
                     @endforeach

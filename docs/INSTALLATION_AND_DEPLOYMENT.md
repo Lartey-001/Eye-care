@@ -55,7 +55,9 @@ php artisan app:create-admin --name="Full Name" --email="admin@yourdomain"
 
 **File permissions:** the web server user must be able to write to `storage/` and `bootstrap/cache/`.
 
-**Seed data:** the services seeder adds a starting list of services. Review it in **Admin → Services** and edit or deactivate as needed. Outside production, `db:seed` also creates demonstration users; it **does not** do this when `APP_ENV=production`.
+**Seed data:** the services seeder adds the six draft services: Vision Screening; School Eye Screening Programmes; Corporate and Workplace Eye Screening; Community Eye Screening; Eye Health Education and Awareness; Organisational Eye Care Programmes. Each has an icon set in `config/eyecare.php` (`service_icons`). Edit or deactivate them in **Admin → Services** once the company confirms its catalogue. Outside production, `db:seed` also creates demonstration users; it **does not** do this when `APP_ENV=production`.
+
+**A site already installed without services** shows "Tell us what your group needs" instead of service cards. To add the six services there, run `php artisan db:seed --class=ServicesSeeder --force`. This only adds missing services and never deletes anything.
 
 ## 3. Environment configuration (`.env`)
 

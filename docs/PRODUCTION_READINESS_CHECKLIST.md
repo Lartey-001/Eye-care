@@ -35,7 +35,7 @@ Update this checklist as each Phase 6 part is completed. "Part" is where the ite
 | 2.4 | Permission and record-isolation testing | ◐ | 6.4 | Browser spot checks passed (client → admin/other records/CSV, admin → client portal, guest → other bookings). Single admin role only; formal review in 6.4 |
 | 2.5 | Email content review (every template, as received) | ◐ | 6.6 | Generated emails reviewed in the local mail log (subjects, recipients, links, company name, phone layout). Delivery to real inboxes and the sender address pending (6.6); emails use the default Laravel theme (OUT-02) |
 | 2.6 | Dependency updates (minor/patch) and re-test | ◐ | 6.4 | Security patches applied 28 Nov 2026: 5 Symfony packages, 8.1.10/11 → 8.1.12/13. `composer audit` clean; `npm audit` 0 ([SECURITY_AND_PRIVACY_SUMMARY.md](SECURITY_AND_PRIVACY_SUMMARY.md) §6). Other routine updates need approval (F-14) |
-| 2.7 | Test data cleaned from the development database (sample service F-23) | 🔒 | 6.2 | Needs approval |
+| 2.7 | Test data cleaned from the development database (sample service F-23) | ◐ | 6.2 | Sample service **deactivated** (hidden) with owner approval on 29 Nov 2026; not deleted. Development data is never copied to production |
 
 ## 3. UI, responsiveness and accessibility
 
@@ -76,7 +76,7 @@ Update this checklist as each Phase 6 part is completed. "Part" is where the ite
 | 5.4 | Official logo (+ light version) and favicon | 🔒 | 6.5 | Text logo now |
 | 5.5 | Real photographs with consent records | 🔒 | 6.5 | Placeholders now |
 | 5.6 | Page copy reviewed (home, services, who we serve, how it works, FAQ) | 🔒 | 6.5 | Developer-written |
-| 5.7 | Final services list (D-02) | 🔒 | 6.5 | — |
+| 5.7 | Final services list (D-02) | ◐ | 6.5 | Six draft services supplied by the owner (29 Nov 2026), in `ServicesSeeder`; formal confirmation of the catalogue pending. No durations, prices or clinical claims |
 | 5.8 | Privacy policy and terms approved; `LEGAL_PAGES_DRAFT=false` | 🔒 | 6.5 | — |
 | 5.9 | Booking rules confirmed (cancellation window, reminder timing, feedback window) | 🔒 | 6.5 | Settings page |
 

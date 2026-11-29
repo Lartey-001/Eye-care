@@ -119,6 +119,20 @@ return [
         'feedback_link_days' => 30,
     ],
 
+    /*
+     * Icon shown on each service card, by service web address (slug). Services not listed use 'default'.
+     * Names come from the inline icon set in resources/views/components/ui/icon.blade.php.
+     */
+    'service_icons' => [
+        'default' => 'eye',
+        'vision-screening' => 'eye',
+        'school-eye-screening' => 'academic-cap',
+        'workplace-eye-screening' => 'building-office',
+        'community-eye-screening' => 'user-group',
+        'eye-health-awareness-programme' => 'megaphone',
+        'organisational-eye-care-programmes' => 'building-library',
+    ],
+
     'gallery' => [
         // Storage disk holding published gallery images (Laravel "public" disk → /storage).
         'disk' => env('GALLERY_DISK', 'public'),
