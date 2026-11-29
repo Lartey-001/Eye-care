@@ -1,0 +1,159 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+ * `js:` variant — applies only once JavaScript has run (the base layout adds class="js" to <html>).
+ * Used for progressive enhancement: content stays visible and usable without JavaScript.
+ */
+@custom-variant js (&:where(.js, .js *));
+
+/*
+ * Design tokens: AcuVista Eye Care Services brand (approved working identity, 24 Nov 2026).
+ *   Deep Navy #102B46 (primary)  → ink-950     AcuVista Teal #159EAD (secondary) → brand-500
+ *   Aqua #51D2C1 (accent)        → aqua-400    Soft White #F3F8FA (background)   → slate-50 / ink-50
+ *   Slate Grey #526575 (supporting text) → slate-600
+ * Interactive elements use the darker teal shades (brand-700: 5.9:1 on white) so text stays readable.
+ * The amber "accent" scale is kept for warnings only. Changing these values re-themes the whole application.
+ */
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+    --font-display: 'Manrope', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    /* Secondary brand: AcuVista Teal (#159EAD = 500); 700+ for text and buttons */
+    --color-brand-50: #f1f9fa;
+    --color-brand-100: #def1f4;
+    --color-brand-200: #b9e2e6;
+    --color-brand-300: #85cdd4;
+    --color-brand-400: #48b3bf;
+    --color-brand-500: #159ead;
+    --color-brand-600: #128491;
+    --color-brand-700: #0f6e7a;
+    --color-brand-800: #0d5b65;
+    --color-brand-900: #0b4a53;
+    --color-brand-950: #08373f;
+
+    /* Primary brand: Deep Navy (#102B46 = 950) for headings, dark surfaces and strong text */
+    --color-ink-50: #f3f8fa;
+    --color-ink-100: #e4ebf1;
+    --color-ink-200: #ccd6e0;
+    --color-ink-300: #a9b8c7;
+    --color-ink-400: #8195aa;
+    --color-ink-500: #5d7690;
+    --color-ink-600: #46607b;
+    --color-ink-700: #344f6b;
+    --color-ink-800: #26425e;
+    --color-ink-900: #1a3652;
+    --color-ink-950: #102b46;
+
+    /* Accent: Aqua (#51D2C1 = 400), for highlights, mainly on dark backgrounds */
+    --color-aqua-50: #effbf9;
+    --color-aqua-100: #d4f5f0;
+    --color-aqua-200: #a9ebe1;
+    --color-aqua-300: #7ddfd1;
+    --color-aqua-400: #51d2c1;
+    --color-aqua-500: #2fb5a4;
+    --color-aqua-600: #238f82;
+
+    /* Warm highlight, used for warnings only */
+    --color-accent-50: #fef8ec;
+    --color-accent-100: #fdf0d5;
+    --color-accent-500: #e9a23b;
+    --color-accent-600: #c9821f;
+    --color-accent-700: #955a12; /* darkened from #a5661a so warning text passes 4.5:1 on amber backgrounds */
+
+    /* Soft White backgrounds and Slate Grey supporting text */
+    --color-slate-50: #f3f8fa;
+    --color-slate-600: #526575;
+    /* Hints and secondary labels: darker than Tailwind's default so they stay ≥ 4.5:1 on Soft White (4.81) and white (5.14). */
+    --color-slate-500: #5f6f82;
+
+    --shadow-card: 0 1px 2px 0 rgb(15 27 43 / 0.04), 0 1px 3px 0 rgb(15 27 43 / 0.06);
+    --shadow-raised: 0 4px 6px -2px rgb(15 27 43 / 0.05), 0 12px 24px -6px rgb(15 27 43 / 0.12);
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply bg-slate-50 font-sans text-slate-700 antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-display text-ink-950 text-balance;
+    }
+
+    ::selection {
+        @apply bg-brand-200 text-ink-950;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-brand-600;
+    }
+
+    [hidden] {
+        display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+@layer components {
+    /* Shared text-field styling for <input>, <select> and <textarea> form components. */
+    .form-control {
+        @apply block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base text-ink-950 shadow-xs placeholder:text-slate-400 sm:text-sm;
+        @apply focus:border-brand-600 focus:outline-2 focus:outline-offset-0 focus:outline-brand-600;
+        @apply disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500;
+    }
+
+    .form-control-invalid {
+        @apply border-red-600 focus:border-red-600 focus:outline-red-600;
+    }
+
+    /* App shell sidebar: an off-canvas drawer below the lg breakpoint once JavaScript is available. */
+    .js .app-sidebar {
+        @apply max-lg:hidden;
+    }
+
+    .js .app-sidebar[data-open] {
+        @apply max-lg:fixed max-lg:inset-0 max-lg:z-50 max-lg:flex;
+    }
+
+    .app-sidebar-backdrop {
+        display: none;
+    }
+
+    /* Public site mobile menu: a toggled panel once JavaScript is available (hidden at lg+ by `lg:hidden`). */
+    .js .site-nav-panel {
+        display: none;
+    }
+
+    .js .site-nav-panel[data-open] {
+        display: block;
+    }
+
+    .app-sidebar[data-open] .app-sidebar-backdrop {
+        @apply max-lg:block;
+    }
+
+    /* Backdrop for <dialog class="ui-modal">, used by the gallery lightbox (resources/js/modules/lightbox.js). */
+    dialog.ui-modal::backdrop {
+        background: rgb(15 27 43 / 0.55);
+        backdrop-filter: blur(2px);
+    }
+}
