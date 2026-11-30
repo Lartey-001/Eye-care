@@ -8,7 +8,7 @@
 
         <x-form.input name="email" type="email" label="Email address" autocomplete="email" required autofocus />
 
-        <x-form.input name="password" type="password" label="Password" autocomplete="current-password" required />
+        <x-form.input name="password" type="password" label="Password" autocomplete="current-password" required revealable />
 
         <div class="flex items-center justify-between gap-4">
             <label class="flex items-center gap-2 text-sm text-slate-700">

@@ -22,8 +22,8 @@
 ## 2. First installation
 
 ```bash
-# 1. Get the code onto the server (copy or clone into e.g. /var/www/acuvista)
-cd /var/www/acuvista
+# 1. Get the code onto the server (copy or clone into e.g. /var/www/insight)
+cd /var/www/insight
 
 # 2. PHP dependencies, without development tools
 composer install --no-dev --optimize-autoloader
@@ -144,22 +144,22 @@ If the host terminates HTTPS in front of PHP (Cloudflare, a load balancer), the 
 
 ## 4. Background processes
 
-**Queue worker** (Supervisor example, `/etc/supervisor/conf.d/acuvista-worker.conf`):
+**Queue worker** (Supervisor example, `/etc/supervisor/conf.d/insight-worker.conf`):
 
 ```ini
-[program:acuvista-worker]
-command=php /var/www/acuvista/artisan queue:work --sleep=3 --tries=3 --max-time=3600
+[program:insight-worker]
+command=php /var/www/insight/artisan queue:work --sleep=3 --tries=3 --max-time=3600
 user=www-data
 autostart=true
 autorestart=true
 stopwaitsecs=3600
-stdout_logfile=/var/www/acuvista/storage/logs/worker.log
+stdout_logfile=/var/www/insight/storage/logs/worker.log
 ```
 
 **Scheduler** (crontab of the web user), which sends activity reminders every hour:
 
 ```cron
-* * * * * cd /var/www/acuvista && php artisan schedule:run >> /dev/null 2>&1
+* * * * * cd /var/www/insight && php artisan schedule:run >> /dev/null 2>&1
 ```
 
 ## 5. Updating to a new version

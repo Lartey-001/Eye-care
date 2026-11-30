@@ -97,6 +97,8 @@ Scenarios 02–04 continue with the guest request created by 01 (`output/state.j
   - `testDb()`, which runs PHP against the test database only.
 - Click what a person clicks: the card around a hidden radio button (`label:has(input…)`), not the radio button itself.
 - Development-only Laravel Boost logging requests are ignored automatically.
+- Every DevTools command times out after 60 s (`send(method, params, sessionId, timeout)`), so a browser that stops responding fails the scenario with a clear message instead of hanging it.
+- Long sweeps should not drive one tab through hundreds of navigations. Open a fresh tab that keeps the sign-in with `browser.newPage({ context: signedInPage.browserContextId })`, as scenario 06 does per width.
 
 ## Limitations
 

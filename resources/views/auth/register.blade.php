@@ -13,9 +13,10 @@
             autocomplete="new-password"
             hint="At least 10 characters, including letters and numbers."
             required
+            revealable
         />
 
-        <x-form.input name="password_confirmation" type="password" label="Confirm password" autocomplete="new-password" required />
+        <x-form.input name="password_confirmation" type="password" label="Confirm password" autocomplete="new-password" required revealable />
 
         <x-ui.button block>Create account</x-ui.button>
     </form>

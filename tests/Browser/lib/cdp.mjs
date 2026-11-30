@@ -35,18 +35,35 @@ export class Browser {
         return browser;
     }
 
-    send(method, params = {}, sessionId = undefined) {
+    /**
+     * Send a DevTools command. A command the browser never answers fails after `timeout` ms instead of hanging the
+     * scenario: headless Edge occasionally stops responding in a long-lived tab (scenario 06, Phase 6.3 and rebrand runs).
+     */
+    send(method, params = {}, sessionId = undefined, timeout = 60000) {
         const id = this.nextId++;
         this.ws.send(JSON.stringify({ id, method, params, sessionId }));
-        return new Promise((resolve, reject) => this.pending.set(id, { resolve, reject }));
+        return new Promise((resolve, reject) => {
+            const timer = setTimeout(() => {
+                this.pending.delete(id);
+                reject(new Error(`DevTools command ${method} got no answer within ${timeout / 1000} s`));
+            }, timeout);
+            this.pending.set(id, {
+                resolve: (value) => { clearTimeout(timer); resolve(value); },
+                reject: (error) => { clearTimeout(timer); reject(error); },
+            });
+        });
     }
 
-    async newPage() {
-        // A fresh browser context per page: no cookies or storage shared with earlier runs.
-        const { browserContextId } = await this.send('Target.createBrowserContext', { disposeOnDetach: true });
+    /**
+     * Open a tab. By default it gets a fresh browser context (no cookies or storage shared with earlier runs);
+     * pass { context: otherPage.browserContextId } to open a new tab that shares an existing page's sign-in.
+     */
+    async newPage({ context = null } = {}) {
+        const browserContextId = context ?? (await this.send('Target.createBrowserContext', { disposeOnDetach: true })).browserContextId;
         const { targetId } = await this.send('Target.createTarget', { url: 'about:blank', browserContextId });
         const { sessionId } = await this.send('Target.attachToTarget', { targetId, flatten: true });
         const page = new Page(this, sessionId, targetId);
+        page.browserContextId = browserContextId;
         await page.init();
         return page;
     }

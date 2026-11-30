@@ -2,6 +2,8 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+/* Documentation is not markup: without this, example text in docs/ (e.g. "[program:…]") became stray CSS rules. */
+@source not '../../docs';
 
 /*
  * `js:` variant — applies only once JavaScript has run (the base layout adds class="js" to <html>).

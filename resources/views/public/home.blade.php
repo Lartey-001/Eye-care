@@ -48,7 +48,7 @@
             </div>
 
             <div class="relative">
-                <x-site.photo name="home-hero" alt="Eye-screening activity" aspect="aspect-[4/3] lg:aspect-[5/4]" eager />
+                <x-site.photo name="home-hero" src="images/landing/hero.jpeg" position="object-[60%_center]" alt="A screener checking a student's eyes during a vision screening" aspect="aspect-[4/3] lg:aspect-[5/4]" eager />
                 <div class="absolute -bottom-6 left-4 hidden max-w-xs rounded-2xl bg-white p-4 shadow-raised ring-1 ring-slate-200 sm:block lg:-left-8">
                     <div class="flex items-start gap-3">
                         <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">

@@ -41,11 +41,13 @@ const tinyTargets = `(() => [...document.querySelectorAll('a[href], button, inpu
     .map(el => (el.tagName.toLowerCase() + ':' + ((el.innerText || el.getAttribute('aria-label') || el.name || '').trim().slice(0, 25))))
 )()`;
 
-async function sweep(page, area, paths) {
-    // Layout sweep only: the live Cloudflare challenge is blocked (it is tested in scenario 12). Repeatedly loading it in
-    // one headless tab while resizing left Edge unable to load later pages in a full run (Phase 6.3 final run, 28 Nov 2026).
-    await page.send('Network.setBlockedURLs', { urls: ['*challenges.cloudflare.com*'] });
+async function sweep(signedInPage, area, paths) {
     for (const width of WIDTHS) {
+        // A fresh tab per width, sharing the signed-in page's cookies. One tab driven through hundreds of navigations
+        // made headless Edge stop responding in long full runs (Phase 6.3 and rebrand runs, 28–30 Nov 2026).
+        const page = await browser.newPage({ context: signedInPage.browserContextId });
+        // Layout sweep only: the live Cloudflare challenge is blocked (it is tested in scenario 12).
+        await page.send('Network.setBlockedURLs', { urls: ['*challenges.cloudflare.com*'] });
         await page.viewport(width, 900, width < 700);
         for (const path of paths) {
             const mark = page.problems.length;
@@ -63,6 +65,7 @@ async function sweep(page, area, paths) {
                 }
             }
         }
+        await page.close();
     }
 }
 

@@ -510,3 +510,12 @@ The client supplied the official name, mission, vision and service catalogue. Hi
 - **Tests:**
   - Updated: BrandingTest, AboutPageTest, PublicPagesTest, ServicesPageTest, ReferenceDataSeedersTest.
   - Browser scenarios now assert the new name. The internal `@acuvista.test` addresses of the test-only accounts are unchanged.
+
+### Landing image and rebrand verification (30 Nov 2026)
+
+- **Home hero photograph:** `public/images/landing/hero.jpeg` (1080×720, used as supplied) replaces the illustration in the hero box. `x-site.photo` gained optional `src` (a path under `public/`) and `position` (focal point) props. The home page uses `object-[60%_center]`, loads eagerly with `fetchpriority="high"`, and has descriptive alt text. Box proportions are unchanged (4:3, 5:4 from `lg`).
+- **Browser-harness fix:**
+  - Scenario 06 crashed in three full runs. The server log showed the test app idle while headless Edge stopped answering in a single tab driven through hundreds of navigations.
+  - `lib/cdp.mjs`: every DevTools command now times out after 60 s with a clear error instead of hanging; `newPage({ context })` opens a tab that shares an existing sign-in.
+  - Scenario 06 now uses a fresh tab per width.
+- Rebrand run 1 (before the fix) is kept in `tests/Browser/output/rebrand-insight/run-1-06-crashed/`.

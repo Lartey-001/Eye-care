@@ -3,16 +3,21 @@
     'alt',
     'aspect' => 'aspect-[4/3]',
     'eager' => false,
+    'src' => null,
+    'position' => 'object-center',
 ])
 
 {{--
-    Website photograph slot. Shows public/images/site/{name}.webp|.jpg|.png when the file exists;
-    otherwise a branded illustration. Replace placeholders by adding the client's photographs there.
+    Website photograph slot. Shows $src (a path under public/) when given and present; otherwise
+    public/images/site/{name}.webp|.jpg|.png when that file exists; otherwise a branded illustration.
+    $position sets the focal point when the photo is cropped to the slot's aspect ratio (object-position).
 --}}
 @php
-    $file = collect(['webp', 'jpg', 'jpeg', 'png'])
-        ->map(fn (string $extension) => "images/site/{$name}.{$extension}")
-        ->first(fn (string $path) => file_exists(public_path($path)));
+    $file = $src && file_exists(public_path($src))
+        ? $src
+        : collect(['webp', 'jpg', 'jpeg', 'png'])
+            ->map(fn (string $extension) => "images/site/{$name}.{$extension}")
+            ->first(fn (string $path) => file_exists(public_path($path)));
 @endphp
 
 <div {{ $attributes->class(['relative overflow-hidden rounded-3xl bg-brand-100 shadow-raised ring-1 ring-black/5', $aspect]) }}>
@@ -20,9 +25,8 @@
         <img
             src="{{ asset($file) }}"
             alt="{{ $alt }}"
-            class="absolute inset-0 size-full object-cover"
-            @unless ($eager) loading="lazy" @endunless
-            decoding="async"
+            @class(['absolute inset-0 size-full object-cover', $position])
+            @if ($eager) fetchpriority="high" @else loading="lazy" decoding="async" @endif
         >
     @else
         <div role="img" aria-label="{{ $alt }}" class="absolute inset-0 bg-gradient-to-br from-brand-600 via-brand-700 to-ink-900">
